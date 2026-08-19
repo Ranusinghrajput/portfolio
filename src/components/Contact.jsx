@@ -7,7 +7,7 @@ function Contact() {
       <h2 className="section-title">Let's talk</h2>
       <p className="contact-text">
         Open to Front-End, Full Stack, and Java Developer roles. Reach out by
-        email or check out my work on GitHub.
+        email, check out my work on GitHub, or download my résumé below.
       </p>
 
       <div className="contact-links">
@@ -16,6 +16,9 @@ function Contact() {
         </a>
         <a href="https://github.com/Ranusinghrajput" target="_blank" rel="noreferrer" className="btn btn-outline">
           GitHub
+        </a>
+        <a href="/Ranusingh_Rajput_Resume.pdf" download className="btn btn-outline">
+          Download Résumé
         </a>
       </div>
     </section>

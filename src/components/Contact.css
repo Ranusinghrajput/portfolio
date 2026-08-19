@@ -11,6 +11,7 @@
 .contact-links {
   display: flex;
   gap: 16px;
+  flex-wrap: wrap;
 }
 
 @media (max-width: 640px) {
