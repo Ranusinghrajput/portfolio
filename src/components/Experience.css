@@ -1,0 +1,51 @@
+.experience {
+  padding: 80px 40px;
+  max-width: 700px;
+}
+
+.job-card {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 28px;
+  margin-top: 24px;
+}
+
+.job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.job-header h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.job-period {
+  font-size: 0.85rem;
+  color: var(--color-text-soft);
+}
+
+.job-meta {
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  margin: 6px 0 16px;
+}
+
+.job-points {
+  padding-left: 20px;
+  color: var(--color-text-soft);
+  font-size: 0.92rem;
+}
+
+.job-points li {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 640px) {
+  .about, .experience, .education, .contact {
+    padding: 60px 20px;
+  }
+}

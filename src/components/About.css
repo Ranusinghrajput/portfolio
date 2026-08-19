@@ -1,0 +1,28 @@
+.about {
+  padding: 80px 40px;
+  max-width: 700px;
+}
+
+.section-label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-primary);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.about-text {
+  color: var(--color-text-soft);
+  margin-bottom: 16px;
+}
+
+@media (max-width: 640px) {
+  .about, .experience, .education, .contact {
+    padding: 60px 20px;
+  }
+}

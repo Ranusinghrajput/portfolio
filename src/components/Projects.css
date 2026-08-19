@@ -1,0 +1,67 @@
+.projects {
+  padding: 80px 40px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.project-card {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 28px;
+}
+
+.project-tag {
+  font-size: 0.8rem;
+  color: var(--color-primary);
+  margin-bottom: 6px;
+}
+
+.project-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.project-desc {
+  color: var(--color-text-soft);
+  font-size: 0.92rem;
+  margin-bottom: 14px;
+}
+
+.project-points {
+  padding-left: 20px;
+  color: var(--color-text-soft);
+  font-size: 0.88rem;
+  margin-bottom: 18px;
+}
+
+.project-points li {
+  margin-bottom: 6px;
+}
+
+.project-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.project-links {
+  display: flex;
+  gap: 12px;
+}
+
+@media (max-width: 780px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .projects {
+    padding: 60px 20px;
+  }
+}

@@ -1,0 +1,43 @@
+.education {
+  padding: 80px 40px;
+  max-width: 700px;
+}
+
+.edu-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.edu-row:last-child {
+  border-bottom: none;
+}
+
+.edu-degree {
+  font-weight: 600;
+}
+
+.edu-school {
+  color: var(--color-text-soft);
+  font-size: 0.9rem;
+  margin-top: 2px;
+}
+
+.edu-meta {
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--color-text-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (max-width: 640px) {
+  .about, .experience, .education, .contact {
+    padding: 60px 20px;
+  }
+}

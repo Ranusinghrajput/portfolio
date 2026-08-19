@@ -1,0 +1,45 @@
+:root {
+  --color-photo-border: #A9B6D6;
+  --color-bg: #FAFAF7;
+  --color-bg-alt: #F2F3F0;
+  --color-text: #171D2B;
+  --color-text-soft: #5B6478;
+  --color-primary: #2453D9;
+  --color-border: #E1E5F0;
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+[data-theme='dark'] {
+  --color-photo-border: #1FD1A5;
+  --color-bg: #0B1512;
+  --color-bg-alt: #0F1B17;
+  --color-text: #F2F6F4;
+  --color-text-soft: #9FB0AA;
+  --color-primary: #1FD1A5;
+  --color-border: #1E2B26;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
