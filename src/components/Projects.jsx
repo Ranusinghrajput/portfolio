@@ -1,4 +1,5 @@
 import { projects } from '../data'
+import LivePreview from './LivePreview'
 import './Projects.css'
 
 function Projects() {
@@ -6,10 +7,17 @@ function Projects() {
     <section id="projects" className="projects">
       <p className="section-label">Projects</p>
       <h2 className="section-title">Things I've built</h2>
+      <p className="projects-note">
+        The previews are interactive replicas with sample data. Open the full
+        case study or the source code with the buttons.
+      </p>
 
-      <div className="projects-grid">
-        {projects.map((project) => (
-          <div className="project-card" key={project.name}>
+      {projects.map((project, index) => (
+        <article
+          className={`showcase ${index % 2 ? 'showcase-reverse' : ''}`}
+          key={project.name}
+        >
+          <div className="showcase-info">
             <p className="project-tag">{project.tag}</p>
             <h3>{project.name}</h3>
             <p className="project-desc">{project.description}</p>
@@ -20,25 +28,41 @@ function Projects() {
               ))}
             </ul>
 
-            <div className="project-stack">
+            <ul className="project-stack">
               {project.stack.map((tech) => (
-                <span className="pill" key={tech}>{tech}</span>
+                <li key={tech}>{tech}</li>
               ))}
-            </div>
+            </ul>
 
             <div className="project-links">
-              <a href={project.github} target="_blank" rel="noreferrer" className="btn btn-outline">
-                GitHub
+              <a
+                href={project.preview}
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-primary"
+              >
+                Full case study
               </a>
-              {project.demo && (
-                <a href={project.demo} target="_blank" rel="noreferrer" className="btn btn-primary">
-                  Live Demo
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-outline"
+                >
+                  GitHub
                 </a>
               )}
             </div>
           </div>
-        ))}
-      </div>
+
+          <LivePreview
+            src={project.preview}
+            address={project.address}
+            title={`${project.name} interactive preview`}
+          />
+        </article>
+      ))}
     </section>
   )
 }

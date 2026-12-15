@@ -25,7 +25,6 @@ export const skillGroups = [
   },
 ]
 
-
 export const experience = [
   {
     role: 'Frontend Development Intern',
@@ -41,38 +40,39 @@ export const experience = [
   },
 ]
 
-
 export const projects = [
   {
-    name: 'ShopEase',
-    tag: 'E-Commerce Frontend',
+    name: 'Institute Management System',
+    tag: 'Full-stack project',
     description:
-      'A fully responsive e-commerce web app across desktop, tablet, and mobile breakpoints, with product filtering, price sorting, live search suggestions, product detail views, and cart management.',
+      'A platform for an IT training institute: admissions, fees, attendance and job placements, with separate portals for admins, teachers and students.',
     points: [
-      'Built reusable React components with animated transitions and efficient state management',
-      'Implemented filtering, sorting, live search, and a full cart flow',
-      'Tuned layouts for desktop, tablet, and mobile breakpoints',
+      'Placements go only to the students the admin selects, with tracked responses from Sent to Selected',
+      'Fee status (Paid, Partial, Pending, Overdue) is calculated from installments and due dates',
+      'JWT login, BCrypt passwords and DTOs, so each role only sees the data it may see',
+      'Responsive on phone and desktop, with dark mode',
     ],
-    stack: ['React.js', 'Tailwind CSS'],
-    github: 'https://github.com/Ranusinghrajput/ShopEaseWebsite',
-    demo: null,
+    stack: ['Java 21', 'Spring Boot', 'Spring Security + JWT', 'MySQL', 'React', 'Tailwind CSS'],
+    github: null, // paste your repository URL here when it is on GitHub
+    preview: '/showcase/institute.html',
+    address: 'institute portal · sample data',
   },
   {
-    name: 'Student Management System',
-    tag: 'Backend CRUD Application',
+    name: 'ShopEase',
+    tag: 'E-commerce frontend',
     description:
-      'A backend CRUD application to manage student records end to end, with a MySQL schema behind it and endpoints tested directly against real requests.',
+      'A responsive e-commerce frontend with product filtering, price sorting, live search suggestions, product detail views and cart management.',
     points: [
-      'Exposed 4 REST endpoints — create, read, update, delete',
-      'Validated every endpoint using Postman',
-      'Modeled and connected a MySQL schema to persist student data reliably',
+      'Responsive across desktop, tablet and mobile breakpoints',
+      'Reusable React components with animated transitions and efficient state management',
+      'Filtering, sorting, live search and a full cart flow',
     ],
-    stack: ['Java', 'Spring Boot', 'MySQL', 'REST API'],
-    github: 'https://github.com/Ranusinghrajput/SpringBootCRUD',
-    demo: null,
+    stack: ['React.js', 'Vite', 'Tailwind CSS'],
+    github: 'https://github.com/Ranusinghrajput/ShopEaseWebsite',
+    preview: '/showcase/shopease.html',
+    address: 'shopease · sample data',
   },
 ]
-
 
 export const education = [
   {
