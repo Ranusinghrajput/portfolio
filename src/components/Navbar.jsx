@@ -1,35 +1,32 @@
 import { useState } from 'react'
-import { useTheme } from '../useTheme.js'
 import './Navbar.css'
+
+const links = [
+  { href: '#about', label: 'About' },
+  { href: '#skills', label: 'Skills' },
+  { href: '#projects', label: 'Projects' },
+  { href: '#experience', label: 'Experience' },
+  { href: '#contact', label: 'Contact' },
+]
 
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
-  const { theme, toggleTheme } = useTheme()
 
   return (
     <header className="navbar">
       <a href="#top" className="navbar-logo">Ranusingh</a>
 
-      <nav className="navbar-links">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#experience">Experience</a>
-        <a href="#contact">Contact</a>
+      <nav className="navbar-links" aria-label="Primary">
+        {links.map((link) => (
+          <a key={link.href} href={link.href}>{link.label}</a>
+        ))}
       </nav>
-
-      <button
-        className="theme-toggle"
-        onClick={toggleTheme}
-        aria-label="Toggle light/dark theme"
-      >
-        {theme === 'dark' ? '☀️' : '🌙'}
-      </button>
 
       <button
         className="navbar-toggle"
         onClick={() => setIsOpen(!isOpen)}
         aria-label="Toggle menu"
+        aria-expanded={isOpen}
       >
         <span></span>
         <span></span>
@@ -37,12 +34,12 @@ function Navbar() {
       </button>
 
       {isOpen && (
-        <nav className="navbar-mobile">
-          <a href="#about" onClick={() => setIsOpen(false)}>About</a>
-          <a href="#skills" onClick={() => setIsOpen(false)}>Skills</a>
-          <a href="#projects" onClick={() => setIsOpen(false)}>Projects</a>
-          <a href="#experience" onClick={() => setIsOpen(false)}>Experience</a>
-          <a href="#contact" onClick={() => setIsOpen(false)}>Contact</a>
+        <nav className="navbar-mobile" aria-label="Mobile">
+          {links.map((link) => (
+            <a key={link.href} href={link.href} onClick={() => setIsOpen(false)}>
+              {link.label}
+            </a>
+          ))}
         </nav>
       )}
     </header>

@@ -1,12 +1,7 @@
 import './Hero.css'
-import { useTheme } from '../useTheme.js'
-import profileDark from '../assets/profile.jpg'
-import profileLight from '../assets/profile-light.jpg'
+import profilePhoto from '../assets/profile.jpg'
 
 function Hero() {
-  const { theme } = useTheme()
-  const photo = theme === 'dark' ? profileDark : profileLight
-
   return (
     <section id="top" className="hero">
       <div className="hero-text-col">
@@ -25,7 +20,7 @@ function Hero() {
       </div>
 
       <div className="hero-photo-wrap">
-        <img src={photo} alt="Ranusingh Rajput" className="hero-photo" />
+        <img src={profilePhoto} alt="Ranusingh Rajput" className="hero-photo" />
       </div>
     </section>
   )
