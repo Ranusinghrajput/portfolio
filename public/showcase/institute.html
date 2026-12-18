@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Institute Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<script>if(new URLSearchParams(location.search).has('embed')){document.documentElement.classList.add('embed');document.documentElement.dataset.theme='dark';}</script>
+<style>
+:root{--bg:#f3faf8;--card:#fff;--fg:#0b2a2e;--muted:#4f6f72;--line:rgba(7,29,34,.14);--acc:#0f766e;--koi:#c2410c;--on:#fff;--glow:rgba(15,118,110,.14);
+--d:"Bricolage Grotesque",system-ui,sans-serif;--b:Inter,system-ui,sans-serif;--m:"JetBrains Mono",ui-monospace,monospace;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#041014;--card:#071d22;--fg:#e6f6f3;--muted:#8fb4b1;--line:rgba(201,240,234,.14);--acc:#c9f0ea;--koi:#ff8a4c;--on:#1a0a02;--glow:rgba(14,58,66,.9);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#041014;--card:#071d22;--fg:#e6f6f3;--muted:#8fb4b1;--line:rgba(201,240,234,.14);--acc:#c9f0ea;--koi:#ff8a4c;--on:#1a0a02;--glow:rgba(14,58,66,.9);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1rem/1.6 var(--b)}
+.wrap{max-width:1100px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--d);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.mono{font:400 .75rem/1.4 var(--m);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:.7rem 1.3rem;border-radius:999px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-weight:500;transition:transform .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);border-color:var(--acc)}.btn.main{background:var(--koi);border-color:var(--koi);color:var(--on)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.cta,.tags{display:flex;gap:.6rem;flex-wrap:wrap;padding:0;list-style:none}
+.tags li{padding:.3rem .8rem;border:1px solid var(--line);border-radius:999px;font-size:.85rem}
+.hero{padding-block:4rem 2rem;background:radial-gradient(70% 90% at 50% 0,var(--glow),transparent)}
+.hero h1{font-size:clamp(2.4rem,7vw,4.6rem);max-width:14ch;margin-block:1rem}
+.hero p{max-width:56ch;color:var(--muted);margin:0 0 1.4rem}
+.pad{padding-block:2.5rem}h2{font-size:clamp(1.8rem,4.5vw,2.6rem);margin-bottom:.6rem}
+.sub{color:var(--muted);margin:0 0 1.2rem}
+.roles{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.roles button{min-height:44px;padding:0 1.2rem;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);font:500 .95rem var(--b);cursor:pointer}
+.roles button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.frame{border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 40px 80px -40px rgba(0,0,0,.55)}
+.fbar{display:flex;align-items:center;gap:.4rem;padding:.7rem 1rem;border-bottom:1px solid var(--line)}
+.fbar i{width:9px;height:9px;border-radius:50%;background:var(--line)}.fbar span{margin-left:.8rem;font:400 .72rem var(--m);color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.4rem}.card h3{font-size:1.3rem;margin-bottom:.5rem}.card p{color:var(--muted);margin:0}
+footer{padding-block:2rem;border-top:1px solid var(--line);text-align:center}
+/* the replica app */
+.app{--bg:#f1f5f9;--cd:#fff;--tx:#0f172a;--mu:#64748b;--ln:#e2e8f0;display:grid;min-height:520px;background:var(--bg);color:var(--tx);font:500 12.5px/1.45 var(--b)}
+.app.dk{--bg:#0f172a;--cd:#1e293b;--tx:#f1f5f9;--mu:#94a3b8;--ln:#334155}
+.sb{background:linear-gradient(#047857,#064e3b);color:#fff;padding:12px;min-width:0}.app.dk .sb{background:linear-gradient(#022c22,#020617)}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:10px}.top div{flex:1;min-width:0}.top b{display:block;font:700 14px var(--d)}.top small{color:#a7f3d0}
+.lg{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#34d399,#14b8a6);display:grid;place-items:center}
+#dm{width:32px;height:32px;border:0;border-radius:8px;background:rgba(255,255,255,.14);color:#fff;font-size:15px;cursor:pointer}
+.nav{display:flex;gap:6px;overflow-x:auto}
+.mi{min-height:38px;border:0;background:none;color:#ecfdf5;text-align:left;border-radius:8px;padding:0 12px;font:inherit;cursor:pointer;white-space:nowrap}
+.mi:hover{background:rgba(255,255,255,.1)}.mi.on{background:rgba(255,255,255,.24);font-weight:700}
+.mn{padding:14px;min-width:0}.mn h4{margin:0 0 10px;font:700 16px var(--d)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-bottom:8px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px}
+.k,.row,.cd{background:var(--cd);border-radius:10px;padding:10px 12px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.k b{display:block;font:700 22px var(--d);color:#059669}.k small,.row small,.cd small{display:block;color:var(--mu)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}.cd h5{margin:0;font:700 14px var(--d);color:#059669}
+.sc{overflow-x:auto;background:var(--cd);border-radius:10px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.t{width:100%;border-collapse:collapse;font-size:12px}.t th{text-align:left;color:var(--mu);font-weight:600;padding:9px 10px;white-space:nowrap}.t td{padding:9px 10px;border-top:1px solid var(--ln);white-space:nowrap}
+.pr{height:7px;border-radius:99px;background:var(--ln);overflow:hidden;margin-top:6px;min-width:70px}.pr u{display:block;height:100%;background:linear-gradient(90deg,#10b981,#2dd4bf)}.pr u.w{background:linear-gradient(90deg,#f59e0b,#fbbf24)}.pr u.r{background:linear-gradient(90deg,#ef4444,#fb7185)}
+.pb{border:0;border-radius:8px;padding:0 12px;min-height:32px;background:#059669;color:#fff;font:600 12px var(--b);cursor:pointer}.pb.o{background:transparent;color:var(--tx);border:1px solid var(--ln)}.pb.r{background:#dc2626;color:#fff;border-color:#dc2626}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;background:var(--ln);font-size:11px;margin:2px 4px 2px 0}
+.bd{display:inline-block;padding:2px 9px;border-radius:99px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.ok{background:#dcfce7;color:#166534}.wn{background:#fef3c7;color:#92400e}.rd{background:#fee2e2;color:#991b1b}.bl{background:#dbeafe;color:#1e40af}.in{background:#e0e7ff;color:#3730a3}.gy{background:#e2e8f0;color:#334155}
+.ch{display:flex;align-items:flex-end;gap:4px;height:72px;margin-top:8px}.ch i{flex:1;border-radius:3px 3px 0 0;background:#10b981}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin-top:8px}.tl i{font-style:normal;padding:6px;border-radius:8px;text-align:center;background:#dcfce7;color:#166534;font-size:11px}.tl i.x{background:#fee2e2;color:#991b1b}
+.rg{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.rg svg{width:92px;height:92px;flex:none}
+.note{margin-top:8px;border-radius:8px;padding:8px 10px;background:#fef3c7;color:#92400e}
+@media(min-width:760px){.app{grid-template-columns:180px 1fr}.nav{flex-direction:column}.mn{padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+.embed .hero,.embed footer,.embed .pad+.pad,.embed .pad h2,.embed .pad .sub,.embed .fbar{display:none}
+.embed .pad{padding-block:12px}.embed .frame{border:0;border-radius:0;box-shadow:none}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<span class="mono">Case study · Full-stack</span>
+<h1>Institute Management System</h1>
+<p>One platform for an IT training institute: admissions, fees, attendance and job placements, with a separate portal for admins, teachers and students. Below is a clickable replica of the real interface.</p>
+<ul class="tags"><li>Java 21</li><li>Spring Boot</li><li>Spring Security + JWT</li><li>MySQL</li><li>React</li><li>Tailwind CSS</li></ul>
+<div class="cta"><a class="btn main" href="#try">Try the interface ↓</a></div>
+</div></header>
+
+<section class="pad" id="try"><div class="wrap">
+<h2>Try the interface</h2>
+<p class="sub">Pick a role, click through its pages, mark attendance, or switch to dark mode. All names and numbers are sample data.</p>
+<div class="roles" role="tablist" aria-label="Choose a role">
+<button role="tab" data-role="admin" aria-selected="true">Admin</button>
+<button role="tab" data-role="teacher" aria-selected="false">Teacher</button>
+<button role="tab" data-role="student" aria-selected="false">Student</button></div>
+<div class="frame"><div class="fbar"><i></i><i></i><i></i><span>institute portal · sample data</span></div>
+<div class="app" id="app"><aside class="sb" id="sb"></aside><main class="mn" id="mn"></main></div></div>
+</div></section>
+
+<section class="pad"><div class="wrap"><div class="grid">
+<div class="card"><h3>Selective placements</h3><p>Each opening goes only to the students the admin picks, with tracked responses from Sent to Selected and a withdraw option.</p></div>
+<div class="card"><h3>Fee status, calculated</h3><p>Paid, Partial, Pending or Overdue comes from installments and due dates, never typed by hand.</p></div>
+<div class="card"><h3>Roles enforced on the server</h3><p>JWT login, BCrypt passwords and DTOs, so each role only receives the data it may see.</p></div>
+<div class="card"><h3>Phone and desktop</h3><p>Tables become cards, forms become bottom sheets and the menu becomes a drawer, in light and dark mode.</p></div>
+</div></div></section>
+<footer class="wrap mono">Built by Ranusingh</footer>
+
+<script>
+const R=n=>'₹'+n.toLocaleString('en-IN'),B=(t,c)=>`<span class="bd ${c}">${t}</span>`,
+PR=(p,c='')=>`<div class="pr"><u class="${c}" style="width:${p}%"></u></div>`,
+K=(v,l)=>`<div class="k"><b>${v}</b><small>${l}</small></div>`,
+T=(h,r)=>`<div class="sc"><table class="t"><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r.map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`,
+CL={PAID:'ok',PARTIAL:'wn',OVERDUE:'rd',PENDING:'gy',SENT:'bl',APPLIED:'in',SHORTLISTED:'wn',SELECTED:'ok'},S=s=>B(s,CL[s]),
+ring=p=>`<svg viewBox="0 0 100 100"><g transform="rotate(-90 50 50)" fill="none" stroke-width="10" stroke-linecap="round"><circle cx="50" cy="50" r="40" stroke="#e2e8f0"/><circle cx="50" cy="50" r="40" stroke="#10b981" stroke-dasharray="251.3" stroke-dashoffset="${251.3*(1-p/100)}"/></g><text x="50" y="57" text-anchor="middle" font-size="22" font-weight="700" fill="currentColor">${p}%</text></svg>`,
+P=[['Ravi Kumar','ravi@mail.com','9123456780','Java FS - Morning',45000,30000,'PARTIAL'],['Sneha Patil','sneha@mail.com','9988776655','Java FS - Morning',45000,45000,'PAID'],['Asha Mehta','asha@mail.com','9870011223','Java FS - Evening',45000,15000,'OVERDUE'],['Rohan Kulkarni','rohan@mail.com','9765432100','Python DS - Weekend',32000,16000,'PARTIAL'],['Neha Shah','neha@mail.com','9822334455','Python DS - Weekend',32000,0,'PENDING'],['Imran Shaikh','imran@mail.com','9811122233','Java FS - Evening',45000,45000,'PAID']],
+total=P.reduce((s,p)=>s+p[4],0),paid=P.reduce((s,p)=>s+p[5],0),pct=Math.round(paid*100/total),
+RS=[['Ravi Kumar','APPLIED'],['Sneha Patil','SHORTLISTED'],['Asha Mehta','SENT'],['Rohan Kulkarni','SELECTED'],['Neha Shah','APPLIED'],['Imran Shaikh','SENT']],
+AT=[['Asha Mehta',95],['Sneha Patil',90],['Ravi Kumar',86],['Imran Shaikh',78],['Rohan Kulkarni',64]],
+OP=[['Junior Java Developer','TechNova Solutions','3.5 to 4.5 LPA',3,'30 Nov 2026',['Java','Spring Boot','MySQL','Git'],'SENT'],['Java Trainee','Infosys','3 to 4 LPA',5,'12 Dec 2026',['Java','SQL'],'APPLIED'],['Full Stack Intern','Pixel Labs','15k per month',2,'05 Dec 2026',['React','Node','REST'],'SHORTLISTED']],
+chips=Object.entries(RS.reduce((m,r)=>(m[r[1]]=(m[r[1]]||0)+1,m),{})).map(([k,v])=>`<span class="pill">${k} ${v}</span>`).join(''),
+cls=v=>v>=75?'':v>=60?'w':'r',
+PAGES={
+admin:{
+'Dashboard':()=>`<h4>Good morning, admin</h4><div class="cards">${K(48,'Students')}${K(6,'Courses')}${K(9,'Batches')}${K(4,'Active openings')}</div><div class="cd"><div class="hd" style="margin:0"><span>Fees collected</span><b>${pct}%</b></div>${PR(pct)}</div><div class="row"><div>TechNova Solutions<small>Junior Java Developer</small></div>${B('ACTIVE','ok')}</div><div class="row"><div>Infosys<small>Java Trainee</small></div>${B('ACTIVE','ok')}</div>`,
+'Students':()=>`<div class="hd"><h4 style="margin:0">Students (${P.length})</h4><button class="pb">Add student</button></div>`+T(['Name','Email','Phone','Actions'],P.map(p=>[`<b>${p[0]}</b>`,p[1],p[2],'<span class="pill">Edit</span><span class="pill">Delete</span>'])),
+'Fees':()=>`<h4>Fees</h4><div class="cards">${K(R(paid),'Collected so far')}${K(R(total-paid),'Outstanding')}</div>`+T(['Student','Batch','Total','Paid','Balance','Status'],P.map(p=>[`<b>${p[0]}</b>`,p[3],R(p[4]),R(p[5]),R(p[4]-p[5]),S(p[6])+PR(Math.round(p[5]*100/p[4]),p[6]=='OVERDUE'?'r':p[6]=='PAID'?'':'w')])),
+'Placements':()=>`<div class="hd"><div><h4 style="margin:0">Junior Java Developer</h4><small style="color:var(--mu)">TechNova Solutions · 3.5 to 4.5 LPA · last date 30 Nov</small></div><button class="pb">Send to students</button></div><div style="margin-bottom:8px"><span class="pill">Sent to ${RS.length}</span>${chips}</div>`+T(['Student','Sent on','Response'],RS.map(r=>[`<b>${r[0]}</b>`,'12 Nov',S(r[1])+(r[1]=='APPLIED'?' <span class="pill">Update status ▾</span>':'')]))
+},
+teacher:{
+'My Batches':()=>`<h4>My Batches</h4><div class="g2">${[['Java FS - Morning','Java Full Stack','Java, Spring Boot, React, MySQL','9 AM to 11 AM','1 Nov 2026'],['Java FS - Evening','Java Full Stack','Java, Spring Boot, React, MySQL','6 PM to 8 PM','8 Nov 2026']].map(b=>`<div class="cd"><h5>${b[0]}</h5><small>${b[1]}</small><small>${b[2]}</small><div class="hd" style="margin:10px 0 0"><span>${b[3]}<small>Starts ${b[4]}</small></span><button class="pb o">View students →</button></div></div>`).join('')}</div>`,
+'Attendance':()=>`<div class="hd"><h4 style="margin:0">Attendance</h4><span class="pill">Class date: today</span></div><div style="margin-bottom:6px"><span class="pill">All present</span><span class="pill">All absent</span></div>${AT.map((a,i)=>`<div class="row"><b>${a[0]}</b><span class="tg"><button class="pb pa" data-v="p"${i?'':''}>Present</button> <button class="pb o pa" data-v="a">Absent</button></span></div>`).join('')}<div style="margin-top:10px"><button class="pb">Save attendance</button></div>`,
+'History':()=>`<h4>Attendance history</h4><div class="cd rg">${ring(82)}<div><b>Overall attendance</b><div class="cards" style="margin:8px 0 0">${K(14,'Classes held')}${K(6,'Students')}${K(2,'Below 75%')}</div></div></div><div class="cd" style="margin-top:8px"><b>Last 14 classes</b><div class="ch">${[90,84,100,76,88,92,70,84,96,80,66,90,86,82].map(h=>`<i style="height:${h}%"></i>`).join('')}</div></div><div class="g2" style="margin-top:8px">${[...AT].sort((a,b)=>a[1]-b[1]).map(a=>`<div class="cd"><div class="hd" style="margin:0"><b>${a[0]}</b><b>${a[1]}%</b></div>${PR(a[1],cls(a[1]))}${a[1]<75?'<small style="color:#dc2626">Needs attention</small>':''}</div>`).join('')}</div>`
+},
+student:{
+'My Courses':()=>`<h4>My Courses</h4><div class="cd"><div class="hd" style="margin:0"><h5>Java Full Stack</h5>${S('PARTIAL')}</div><small>Java, Spring Boot, React, MySQL</small><div class="cards" style="margin:10px 0 0">${K('Java FS - Morning','Batch')}${K('9 AM to 11 AM','Timing')}${K('1 Nov 2026','Joined on')}${K(R(45000),'Total fee')}</div></div>`,
+'My Fees':()=>`<h4>My Fees</h4><div class="cd"><div class="hd" style="margin:0"><h5>Java Full Stack</h5>${S('PARTIAL')}</div><div class="cards" style="margin:10px 0 0">${K(R(45000),'Total')}${K(R(30000),'Paid')}${K(R(15000),'Balance')}</div>${PR(67,'w')}<small>67% paid</small><div class="note">Next payment: <b>${R(15000)}</b> due on <b>1 Dec 2026</b></div></div><div class="row"><div>${R(15000)}<small>Due 1 Oct · Paid 1 Oct</small></div>${S('PAID')}</div><div class="row"><div>${R(15000)}<small>Due 1 Nov · Paid 2 Nov</small></div>${S('PAID')}</div><div class="row"><div>${R(15000)}<small>Due 1 Dec</small></div>${S('PENDING')}</div>`,
+'Attendance':()=>`<h4>My Attendance</h4><div class="cd"><h5>Java Full Stack</h5><div class="rg" style="margin-top:8px">${ring(86)}<div class="cards" style="flex:1;margin:0;min-width:200px">${K(14,'Classes')}${K(12,'Present')}${K(2,'Absent')}</div></div><b style="display:block;margin-top:10px">Recent classes</b><div class="tl">${[1,1,1,0,1,1,1,1,0,1,1,1].map((p,i)=>`<i class="${p?'':'x'}">${24-i} Nov<br>${p?'Present':'Absent'}</i>`).join('')}</div></div>`,
+'Job Openings':()=>`<h4>Job Openings</h4><div class="g2">${OP.map(o=>`<div class="cd"><div class="hd" style="margin:0"><div><h5>${o[0]}</h5><small>${o[1]}</small></div>${S(o[6])}</div><div class="cards" style="margin:10px 0 6px">${K(o[2],'Salary')}${K(o[3],'Vacancies')}${K(o[4],'Last date')}</div>${o[5].map(s=>`<span class="pill">${s}</span>`).join('')}<div style="margin-top:8px">${o[6]=='SENT'?'<button class="pb">Apply</button> <button class="pb o">Not interested</button>':'<button class="pb o">View job description</button>'}</div></div>`).join('')}</div>`
+}},
+META={admin:['Admin Portal','admin'],teacher:['Teacher Portal','amit'],student:['Student Portal','ravi']},
+st={role:'admin',page:'Dashboard',dark:false};
+function draw(){const m=META[st.role],a=document.getElementById('app');a.classList.toggle('dk',st.dark);
+document.getElementById('sb').innerHTML=`<div class="top"><span class="lg">🎓</span><div><b>${m[0]}</b><small>${m[1]}</small></div><button id="dm" aria-label="Toggle dark mode">${st.dark?'☀':'☾'}</button></div><nav class="nav">${Object.keys(PAGES[st.role]).map(k=>`<button class="mi ${k==st.page?'on':''}" data-p="${k}">${k}</button>`).join('')}</nav>`;
+document.getElementById('mn').innerHTML=PAGES[st.role][st.page]()}
+document.addEventListener('click',e=>{const t=e.target;
+if(t.dataset.role){st.role=t.dataset.role;st.page=Object.keys(PAGES[st.role])[0];document.querySelectorAll('[data-role]').forEach(b=>b.setAttribute('aria-selected',b===t));draw()}
+else if(t.dataset.p){st.page=t.dataset.p;draw()}
+else if(t.id=='dm'){st.dark=!st.dark;draw()}
+else if(t.classList.contains('pa')){const g=t.parentElement.children;[...g].forEach(b=>b.className='pb pa o');t.className=t.dataset.v=='p'?'pb pa':'pb pa r'}});
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopEase — Interactive Portfolio Showcase</title>
+<meta name="description" content="Interactive portfolio case study of ShopEase, a responsive React e-commerce application.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<script>if(new URLSearchParams(location.search).has('embed')){document.documentElement.classList.add('embed');}</script>
+<style>
+:root{--bg:#f7f7fb;--card:#fff;--fg:#17172b;--muted:#696980;--line:#e8e8f0;--accent:#6c4cf1;--accent2:#ef6b8f;--soft:#f0edff;--shadow:0 18px 50px rgba(35,25,80,.10);--display:"Space Grotesk",sans-serif;--body:"DM Sans",sans-serif}
+:root[data-theme=dark]{--bg:#11111c;--card:#1b1b2a;--fg:#f5f4ff;--muted:#aaa8c1;--line:#333348;--accent:#a995ff;--accent2:#ff8eaa;--soft:#2b2644;--shadow:0 18px 50px rgba(0,0,0,.3);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--body);transition:background .2s,color .2s}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}h1,h2,h3,h4{font-family:var(--display);line-height:1.08;letter-spacing:-.035em;margin:0}h1{font-size:clamp(2.7rem,7vw,5.4rem);max-width:800px}h2{font-size:clamp(1.8rem,4vw,2.6rem)}p{color:var(--muted)}.eyebrow{font-size:.76rem;text-transform:uppercase;letter-spacing:.16em;font-weight:700;color:var(--accent)}
+.hero{padding:76px 0 42px;background:radial-gradient(ellipse at 80% 5%,rgba(108,76,241,.14),transparent 42%),radial-gradient(ellipse at 5% 60%,rgba(239,107,143,.10),transparent 38%)}
+.hero p{max-width:650px;font-size:1.08rem;margin:20px 0 22px}.tags{display:flex;flex-wrap:wrap;gap:9px;padding:0;list-style:none;margin:24px 0}.tags li,.pill{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:.83rem;color:var(--muted);background:var(--card)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:99px;border:1px solid var(--line);text-decoration:none;color:var(--fg);font-weight:700;background:var(--card);cursor:pointer;font:600 .9rem var(--body)}.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.btn:hover{transform:translateY(-2px)}
+section{padding:42px 0}.section-head{margin-bottom:20px}.section-head p{margin:8px 0 0}
+.browser{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.browserbar{height:42px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;padding:0 15px}.dot{width:9px;height:9px;border-radius:50%;background:#d7d5e2}.address{margin-left:10px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 12px;color:var(--muted);font-size:.72rem;flex:1;max-width:400px}
+.store{background:var(--storebg,#fff);color:#242238;font-family:var(--body);min-height:520px}.store-nav{height:60px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #eeeaf5;background:#fff;flex-wrap:wrap}.brand{font:700 1.35rem var(--display);color:#292044}.brand span{color:#7655ee}.store-links{display:flex;align-items:center;gap:16px;font-size:.82rem;color:#55516b}.store-tools{display:flex;align-items:center;gap:8px}.store-tools button{border:1px solid #e9e5f2;background:white;border-radius:9px;padding:8px 11px;color:#332b4e;cursor:pointer;font:600 .8rem var(--body)}
+.store-content{padding:20px 22px 28px}.store-hero{background:linear-gradient(110deg,#f0eaff,#fff1f4);border-radius:16px;padding:24px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}.store-hero h3{font-size:clamp(1.4rem,3vw,2rem);color:#292044}.store-hero p{color:#69627b;margin:7px 0 13px;font-size:.88rem}.store-hero .btn{background:#7655ee;color:#fff;border:0;min-height:36px;padding:7px 15px;font-size:.78rem}.hero-art{font-size:4.2rem;filter:drop-shadow(0 10px 10px #bca9d5);padding:0 18px}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:18px 0}.filters{display:flex;gap:7px;flex-wrap:wrap}.filters button{border:1px solid #e7e2ef;background:#fff;color:#5b566d;border-radius:99px;padding:7px 13px;font:600 .75rem var(--body);cursor:pointer}.filters button.active{background:#7655ee;border-color:#7655ee;color:#fff}.sort{border:1px solid #e7e2ef;border-radius:8px;padding:8px;background:#fff;color:#514b62;font: .78rem var(--body)}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.product{border:1px solid #eeeaf4;border-radius:13px;background:#fff;overflow:hidden;display:flex;flex-direction:column;min-width:0}.product-art{height:145px;display:grid;place-items:center;font-size:4rem;background:linear-gradient(135deg,#f4f0ff,#fff1f4)}.product:nth-child(2n) .product-art{background:linear-gradient(135deg,#edf7ff,#f5f0ff)}.product-info{padding:12px;display:flex;flex-direction:column;flex:1}.product-info small{color:#8a849a;font-size:.68rem}.product-info h4{font-size:.9rem;color:#302a43;margin:4px 0}.price{font-weight:700;color:#7655ee;font-size:.9rem;margin-top:auto;padding-top:8px}.product-info button{margin-top:9px;border:0;border-radius:8px;background:#7655ee;color:#fff;padding:8px;font:600 .75rem var(--body);cursor:pointer}.store-status{display:flex;justify-content:space-between;align-items:center;color:#777187;font-size:.74rem;margin-top:14px}
+.cart-pop{position:fixed;right:22px;bottom:22px;background:#26203c;color:white;border-radius:13px;padding:12px 17px;box-shadow:0 10px 35px #21173b44;display:none;font-size:.85rem;z-index:5}.cart-pop.show{display:block}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.feature{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:20px}.feature .icon{font-size:1.4rem;margin-bottom:10px}.feature h3{font-size:1.15rem;margin-bottom:7px}.feature p{margin:0;font-size:.92rem}
+.tech{display:flex;gap:9px;flex-wrap:wrap}.tech span{padding:9px 13px;background:var(--card);border:1px solid var(--line);border-radius:9px;font-size:.86rem}
+footer{border-top:1px solid var(--line);padding:24px 0;text-align:center;color:var(--muted);font-size:.8rem}
+.theme{position:fixed;right:18px;top:18px;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:9px 13px;cursor:pointer;z-index:8}
+@media(max-width:800px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(2,1fr)}.store-links{display:none}.store-nav{height:auto;min-height:60px}.store-hero{padding:18px}.hero-art{font-size:3rem}}
+@media(max-width:520px){.wrap{width:min(100% - 24px,1120px)}.hero{padding-top:68px}.products{gap:8px}.product-art{height:112px;font-size:3rem}.product-info{padding:9px}.product-info h4{font-size:.8rem}.store-content{padding:13px}.store-nav{padding:10px 13px}.store-hero{padding:15px}.hero-art{font-size:2.5rem}.grid{grid-template-columns:1fr}.theme{top:10px;right:10px}}
+.embed header.hero,.embed .theme,.embed footer,.embed section:not(#demo),.embed .section-head,.embed .browserbar{display:none}
+.embed #demo{padding:0}.embed .wrap{width:100%}.embed .browser{border:0;border-radius:0;box-shadow:none}
+</style>
+</head>
+<body>
+<button class="theme" id="themeToggle" aria-label="Toggle page theme">☾ Theme</button>
+<header class="hero"><div class="wrap">
+<div class="eyebrow">Portfolio case study · Frontend project</div>
+<h1>ShopEase — A modern e-commerce experience.</h1>
+<p>A responsive shopping interface built with React. Explore products, filter by category, sort prices, search instantly, view product cards and add items to the cart.</p>
+<ul class="tags"><li>React.js</li><li>JavaScript</li><li>Vite</li><li>Tailwind CSS</li><li>React Router</li><li>Context API</li><li>Framer Motion</li></ul>
+<div class="actions"><a class="btn primary" href="#demo">Explore the demo ↓</a><a class="btn" href="https://github.com/Ranusinghrajput/ShopEaseWebsite" target="_blank" rel="noreferrer">Source code</a></div>
+</div></header>
+<section id="demo"><div class="wrap">
+<div class="section-head"><div class="eyebrow">Interactive preview</div><h2>Explore the storefront</h2><p>Try category filters, search, sorting, cart actions and the theme toggle. This is a sample interactive preview for the portfolio.</p></div>
+<div class="browser"><div class="browserbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><div class="address">shopease.store / products</div></div>
+<div class="store">
+<nav class="store-nav"><div class="brand">Shop<span>Ease.</span></div><div class="store-links"><span>Home</span><span>Shop</span><span>Categories</span><span>About</span></div><div class="store-tools"><button id="searchBtn">⌕ Search</button><button id="cartBtn">🛒 Cart <b id="cartCount">0</b></button></div></nav>
+<div class="store-content">
+<div class="store-hero"><div><div style="font-size:.68rem;color:#7655ee;font-weight:700;letter-spacing:.13em">NEW COLLECTION</div><h3>Find your everyday<br>favourites.</h3><p>Thoughtfully picked products. A smoother way to shop.</p><button class="btn" onclick="document.getElementById('productSearch').focus()">Shop collection</button></div><div class="hero-art">🛍️</div></div>
+<div class="toolbar"><div class="filters" id="filters"><button class="active" data-cat="All">All</button><button data-cat="Electronics">Electronics</button><button data-cat="Fashion">Fashion</button><button data-cat="Home">Home</button><button data-cat="Accessories">Accessories</button></div><div style="display:flex;gap:7px;flex-wrap:wrap"><input id="productSearch" aria-label="Search products" placeholder="Search products..." style="width:145px;border:1px solid #e7e2ef;border-radius:8px;padding:8px;font: .78rem var(--body)"><select class="sort" id="sort"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></div>
+<div class="products" id="products"></div><div class="store-status"><span id="resultCount">Showing products</span><span>Responsive · Interactive · ShopEase</span></div>
+</div></div></div>
+</div></section>
+<section><div class="wrap"><div class="section-head"><div class="eyebrow">Key functionality</div><h2>What the project includes</h2></div><div class="grid">
+<article class="feature"><div class="icon">🔎</div><h3>Live product search</h3><p>Search products by name and quickly narrow the product listing.</p></article>
+<article class="feature"><div class="icon">▦</div><h3>Filter and sort</h3><p>Browse by product category and sort items by price.</p></article>
+<article class="feature"><div class="icon">🛒</div><h3>Cart management</h3><p>Add products to the cart and see the cart item count update.</p></article>
+<article class="feature"><div class="icon">📱</div><h3>Responsive layout</h3><p>Product cards and navigation adapt to desktop, tablet and mobile screens.</p></article>
+<article class="feature"><div class="icon">🌙</div><h3>Dark mode</h3><p>Switch the portfolio showcase between light and dark themes.</p></article>
+<article class="feature"><div class="icon">⚛</div><h3>Reusable components</h3><p>Built around reusable React UI components and shared state management.</p></article>
+</div></div></section>
+<section><div class="wrap"><div class="section-head"><div class="eyebrow">Technology</div><h2>Tech stack</h2></div><div class="tech"><span>React.js</span><span>JavaScript ES6+</span><span>Vite</span><span>Tailwind CSS</span><span>React Router</span><span>Context API</span><span>Framer Motion</span><span>React Icons</span></div></div></section>
+<footer><div class="wrap">ShopEase · Frontend portfolio project</div></footer>
+<div class="cart-pop" id="cartNotice" role="status">Cart updated</div>
+<script>
+const items=[
+{name:"Wireless Headphones",cat:"Electronics",price:2499,icon:"🎧",tag:"Audio"},
+{name:"Smart Watch",cat:"Electronics",price:3299,icon:"⌚",tag:"Wearables"},
+{name:"Classic Sneakers",cat:"Fashion",price:1899,icon:"👟",tag:"Footwear"},
+{name:"Everyday Backpack",cat:"Fashion",price:1499,icon:"🎒",tag:"Bags"},
+{name:"Ceramic Table Lamp",cat:"Home",price:1199,icon:"💡",tag:"Lighting"},
+{name:"Minimal Wall Clock",cat:"Home",price:899,icon:"🕒",tag:"Decor"},
+{name:"Sunglasses",cat:"Accessories",price:799,icon:"🕶️",tag:"Style"},
+{name:"Travel Bottle",cat:"Accessories",price:499,icon:"🧴",tag:"Lifestyle"}
+];
+let category="All",cart=0;
+const productRoot=document.getElementById("products");
+function render(){
+ let list=items.filter(p=>(category==="All"||p.cat===category)&&p.name.toLowerCase().includes(document.getElementById("productSearch").value.toLowerCase()));
+ const sort=document.getElementById("sort").value;
+ if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);
+ productRoot.innerHTML=list.map(p=>`<article class="product"><div class="product-art">${p.icon}</div><div class="product-info"><small>${p.cat} · ${p.tag}</small><h4>${p.name}</h4><div class="price">₹${p.price.toLocaleString("en-IN")}</div><button data-add="${p.name}">Add to cart</button></div></article>`).join("");
+ document.getElementById("resultCount").textContent=`Showing ${list.length} product${list.length===1?"":"s"}`;
+}
+document.getElementById("filters").addEventListener("click",e=>{if(e.target.dataset.cat){category=e.target.dataset.cat;document.querySelectorAll("#filters button").forEach(b=>b.classList.toggle("active",b===e.target));render()}});
+document.getElementById("productSearch").addEventListener("input",render);
+document.getElementById("sort").addEventListener("change",render);
+productRoot.addEventListener("click",e=>{if(e.target.dataset.add){cart++;document.getElementById("cartCount").textContent=cart;const n=document.getElementById("cartNotice");n.textContent=e.target.dataset.add+" added to cart · "+cart+" item(s)";n.classList.add("show");setTimeout(()=>n.classList.remove("show"),1800)}});
+document.getElementById("searchBtn").addEventListener("click",()=>{document.getElementById("productSearch").focus()});
+document.getElementById("cartBtn").addEventListener("click",()=>{const n=document.getElementById("cartNotice");n.textContent=cart?`Your cart has ${cart} item(s).`:"Your cart is empty.";n.classList.add("show");setTimeout(()=>n.classList.remove("show"),1800)});
+document.getElementById("themeToggle").addEventListener("click",()=>{const dark=document.documentElement.dataset.theme!=="dark";document.documentElement.dataset.theme=dark?"dark":"light";document.getElementById("themeToggle").textContent=dark?"☀ Theme":"☾ Theme"});
+render();
+</script>
+</body>
+</html>

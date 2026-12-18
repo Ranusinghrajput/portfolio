@@ -1,35 +1,74 @@
 .hero {
-  padding: 100px 40px 80px;
+  position: relative;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 30%;
+  background: linear-gradient(transparent, var(--color-bg));
+  pointer-events: none;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 40px;
   max-width: 1100px;
   margin: 0 auto;
+  padding: 100px 40px 90px;
 }
 
 .hero-text-col {
   max-width: 600px;
 }
 
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--color-primary);
+  padding: 5px 12px;
+  margin-bottom: 18px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
+  border-radius: 100px;
+  background: rgba(11, 21, 18, 0.5);
+}
+
+.hero-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 8px var(--color-primary);
+}
+
 .hero-eyebrow {
-  font-family: var(--font-body);
+  font-family: var(--font-mono);
   font-size: 0.9rem;
-  font-weight: 500;
   color: var(--color-primary);
   margin-bottom: 12px;
 }
 
 .hero-title {
-  font-size: 3rem;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
   font-weight: 700;
   margin-bottom: 20px;
 }
 
 .hero-text {
-  color: var(--color-text-soft);
+  color: #c4d3ce;
   font-size: 1.05rem;
   margin-bottom: 32px;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
 }
 
 .hero-actions {
@@ -38,21 +77,37 @@
 }
 
 .btn {
+  display: inline-block;
   padding: 12px 24px;
-  border-radius: 6px;
+  border-radius: 100px;
   font-size: 0.95rem;
   font-weight: 500;
-  display: inline-block;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
 }
 
 .btn-primary {
   background: var(--color-primary);
-  color: #0B1512;
+  color: #0b1512;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-primary) 35%, transparent);
 }
 
 .btn-outline {
-  border: 1px solid var(--color-border);
+  border: 1px solid color-mix(in srgb, var(--color-text) 25%, transparent);
+  background: rgba(11, 21, 18, 0.45);
+  backdrop-filter: blur(8px);
   color: var(--color-text);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
 
 .hero-photo-wrap {
@@ -61,7 +116,7 @@
   height: 220px;
   border-radius: 50%;
   border: 3px solid var(--color-photo-border);
-  box-shadow: 0 0 40px color-mix(in srgb, var(--color-photo-border) 35%, transparent);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--color-photo-border) 45%, transparent);
   overflow: hidden;
 }
 
@@ -72,10 +127,10 @@
 }
 
 @media (max-width: 780px) {
-  .hero {
+  .hero-inner {
     flex-direction: column-reverse;
     text-align: center;
-    padding: 60px 24px 50px;
+    padding: 60px 24px 70px;
   }
 
   .hero-actions {

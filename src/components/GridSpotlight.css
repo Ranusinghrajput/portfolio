@@ -1,0 +1,42 @@
+.grid-spotlight {
+  --mx: 70%;
+  --my: 45%;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.grid-base,
+.grid-lit,
+.grid-glow {
+  position: absolute;
+  inset: 0;
+}
+
+.grid-base,
+.grid-lit {
+  background-size: 44px 44px;
+}
+
+.grid-base {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-primary) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 7%, transparent) 1px, transparent 1px);
+}
+
+/* The same grid, brighter, only visible inside a circle around the cursor */
+.grid-lit {
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--color-primary) 55%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 55%, transparent) 1px, transparent 1px);
+  -webkit-mask-image: radial-gradient(circle 170px at var(--mx) var(--my), #000, transparent);
+  mask-image: radial-gradient(circle 170px at var(--mx) var(--my), #000, transparent);
+}
+
+.grid-glow {
+  background: radial-gradient(
+    circle 300px at var(--mx) var(--my),
+    color-mix(in srgb, var(--color-primary) 16%, transparent),
+    transparent
+  );
+}
