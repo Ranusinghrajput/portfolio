@@ -1,28 +1,80 @@
-.about {
-  padding: 80px 40px;
-  max-width: 700px;
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 20px;
+  align-items: start;
 }
 
-.section-label {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: var(--color-primary);
-  margin-bottom: 8px;
+.about-bio {
+  padding: 32px;
 }
 
-.section-title {
-  font-size: 2rem;
-  font-weight: 600;
-  margin-bottom: 24px;
-}
-
-.about-text {
+.about-bio p {
   color: var(--color-text-soft);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
-@media (max-width: 640px) {
-  .about, .experience, .education, .contact {
-    padding: 60px 20px;
+.about-extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin-top: 22px;
+}
+
+.about-extras li {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 5px 12px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-text-soft);
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.about-extras li:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+  color: var(--color-text);
+}
+
+.about-facts {
+  padding: 8px 28px;
+}
+
+.fact {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fact:last-child {
+  border-bottom: none;
+}
+
+.fact dt {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.fact dd {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  transition: transform 0.25s ease;
+}
+
+.fact:hover dd {
+  transform: translateX(6px);
+}
+
+@media (max-width: 780px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .about-bio {
+    padding: 24px;
   }
 }
