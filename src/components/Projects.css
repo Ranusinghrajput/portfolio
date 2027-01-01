@@ -1,29 +1,34 @@
-.projects {
-  padding: 80px 40px;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
 .projects-note {
-  color: var(--color-text-soft);
-  font-size: 0.9rem;
   max-width: 560px;
-  margin-bottom: 48px;
+  margin: -8px 0 48px;
+  font-size: 0.9rem;
+  color: var(--color-text-soft);
 }
 
-.showcase {
+.projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+/* One project panel. .glass adds the cursor-following glow; the blur is
+   switched off here because a big blurred panel is expensive to repaint. */
+.glass.showcase {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 48px;
   align-items: center;
-  margin-bottom: 80px;
+  padding: 32px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015)),
+    rgba(8, 16, 13, 0.55);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
-.showcase:last-child {
-  margin-bottom: 0;
-}
-
-.showcase-reverse {
+.glass.showcase-reverse {
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 }
 
@@ -38,62 +43,143 @@
 }
 
 .showcase-info h3 {
+  margin: 6px 0 14px;
   font-size: 1.8rem;
   font-weight: 600;
-  margin: 6px 0 14px;
 }
 
 .project-desc {
-  color: var(--color-text-soft);
   margin-bottom: 16px;
+  color: var(--color-text-soft);
 }
 
 .project-points {
-  padding-left: 20px;
-  color: var(--color-text-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 22px;
+  list-style: none;
   font-size: 0.9rem;
-  margin-bottom: 20px;
+  color: var(--color-text-soft);
 }
 
 .project-points li {
-  margin-bottom: 6px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.project-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--color-primary);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--color-primary) 70%, transparent);
 }
 
 .project-stack {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-bottom: 26px;
   list-style: none;
-  margin-bottom: 24px;
 }
 
 .project-stack li {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
   padding: 5px 12px;
   border-radius: 100px;
-  border: 1px solid var(--color-border);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
   color: var(--color-text-soft);
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.project-stack li:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+  color: var(--color-text);
 }
 
 .project-links {
   display: flex;
-  gap: 12px;
   flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Scroll-driven depth, done in CSS so it runs without any JavaScript:
+   a panel eases up into focus as it arrives and settles back as it leaves.
+   Browsers without support simply skip it. */
+@supports (animation-timeline: view()) {
+  .glass.showcase {
+    animation: panel-depth linear both;
+    animation-timeline: view();
+  }
+
+  .showcase .preview-frame {
+    animation: frame-tilt linear both;
+    animation-timeline: view();
+    animation-range: entry 10% entry 90%;
+  }
+}
+
+@keyframes panel-depth {
+  entry 0% {
+    opacity: 0.4;
+    transform: scale(0.94) translateY(48px);
+  }
+
+  entry 50% {
+    opacity: 1;
+    transform: none;
+  }
+
+  exit 50% {
+    opacity: 1;
+    transform: none;
+  }
+
+  exit 100% {
+    opacity: 0.4;
+    transform: scale(0.95) translateY(-24px);
+  }
+}
+
+@keyframes frame-tilt {
+  from {
+    transform: perspective(1400px) rotateX(10deg) translateY(36px);
+  }
+
+  to {
+    transform: perspective(1400px) rotateX(0deg) translateY(0);
+  }
 }
 
 @media (max-width: 900px) {
-  .projects {
-    padding: 60px 20px;
-  }
-
-  .showcase,
-  .showcase-reverse {
+  .glass.showcase,
+  .glass.showcase-reverse {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
+    padding: 22px 18px;
+    animation: none;
+  }
+
+  .showcase .preview-frame {
+    animation: none;
   }
 
   .showcase-reverse .showcase-info {
     order: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass.showcase,
+  .showcase .preview-frame {
+    animation: none;
   }
 }

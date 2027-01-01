@@ -1,43 +1,48 @@
-.education {
-  padding: 80px 40px;
-  max-width: 700px;
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
 }
 
-.edu-row {
+.edu-card {
+  height: 100%;
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--color-border);
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px;
 }
 
-.edu-row:last-child {
-  border-bottom: none;
+.edu-period {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-primary);
 }
 
 .edu-degree {
+  margin-top: 10px;
+  font-size: 1.15rem;
   font-weight: 600;
 }
 
 .edu-school {
-  color: var(--color-text-soft);
+  margin-top: 4px;
   font-size: 0.9rem;
-  margin-top: 2px;
-}
-
-.edu-meta {
-  text-align: right;
-  font-size: 0.85rem;
   color: var(--color-text-soft);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
 }
 
-@media (max-width: 640px) {
-  .about, .experience, .education, .contact {
-    padding: 60px 20px;
+.edu-score {
+  margin-top: 20px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 5px 13px;
+  border-radius: 100px;
+  color: var(--color-primary);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
+
+@media (max-width: 860px) {
+  .edu-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

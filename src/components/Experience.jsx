@@ -1,26 +1,35 @@
 import { experience } from '../data'
+import { Reveal, SectionHeading } from './Reveal'
+import { onCardMove } from '../pointerGlow'
 import './Experience.css'
 
 function Experience() {
   return (
-    <section id="experience" className="experience">
-      <p className="section-label">Experience</p>
-      <h2 className="section-title">Where I've worked</h2>
+    <section id="experience" className="section">
+      <SectionHeading label="Experience" title="Where I've worked" />
 
       {experience.map((job) => (
-        <div className="job-card" key={job.company}>
-          <div className="job-header">
-            <h3>{job.role}</h3>
-            <span className="job-period">{job.period}</span>
-          </div>
-          <p className="job-meta">{job.company} — {job.location}</p>
+        <Reveal from="left" className="timeline-item" key={job.company}>
+          <span className="timeline-dot" aria-hidden="true" />
 
-          <ul className="job-points">
-            {job.points.map((point) => (
-              <li key={point}>{point}</li>
-            ))}
-          </ul>
-        </div>
+          <article className="job glass" onPointerMove={onCardMove}>
+            <div className="job-head">
+              <div>
+                <h3>{job.role}</h3>
+                <p className="job-company">
+                  {job.company} · {job.location}
+                </p>
+              </div>
+              <span className="job-period">{job.period}</span>
+            </div>
+
+            <ul className="job-points">
+              {job.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </article>
+        </Reveal>
       ))}
     </section>
   )

@@ -173,25 +173,6 @@ a {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
 }
 
-/* Scroll reveal: useReveal() adds .is-visible to the section when it
-   scrolls into view; each .reveal-item then rises in, one after another. */
-.reveal-item {
-  opacity: 0;
-}
-
-.is-visible .reveal-item {
-  opacity: 1;
-  animation: rise 0.6s ease backwards;
-  animation-delay: calc(var(--i, 0) * 80ms);
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-}
-
 @media (max-width: 640px) {
   .section {
     padding: 64px 20px;

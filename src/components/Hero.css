@@ -114,6 +114,11 @@
   color: var(--color-primary);
 }
 
+/* Keeps the animated photo wrapper from being squeezed */
+.hero-photo-col {
+  flex-shrink: 0;
+}
+
 /* Photo: a faint, slowly turning ring around a gently floating portrait */
 .hero-photo-wrap {
   position: relative;

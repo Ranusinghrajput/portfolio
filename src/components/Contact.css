@@ -1,21 +1,74 @@
-.contact {
-  padding: 80px 40px;
-  max-width: 700px;
+.glass.contact-card {
+  padding: 44px;
+  background:
+    radial-gradient(70% 90% at 50% 0%, color-mix(in srgb, var(--color-primary) 14%, transparent), transparent),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
 }
 
 .contact-text {
+  max-width: 560px;
+  margin-bottom: 30px;
   color: var(--color-text-soft);
-  margin-bottom: 28px;
 }
 
-.contact-links {
+.contact-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.contact-detail {
   display: flex;
-  gap: 16px;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+a.contact-detail:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+}
+
+.contact-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.contact-value {
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.contact-actions {
+  display: flex;
   flex-wrap: wrap;
+  gap: 14px;
+}
+
+.contact-actions button {
+  cursor: pointer;
+  font-family: inherit;
+  line-height: inherit;
+}
+
+@media (max-width: 780px) {
+  .contact-details {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 640px) {
-  .about, .experience, .education, .contact {
-    padding: 60px 20px;
+  .glass.contact-card {
+    padding: 26px 20px;
   }
 }
